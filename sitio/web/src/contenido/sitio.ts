@@ -34,7 +34,7 @@ export const HERO = {
   llamada: "Hable con el agente",
   hora: "21:04",
   contexto: "Su negocio ya cerró. El agente contesta.",
-  garantias: ["Sin costo de activación", "Desde $2,990 MXN al mes"],
+  garantias: ["Sin costo de activación", "Desde $1,990 MXN al mes"],
 } as const;
 
 export const LA_FIRMA = {
@@ -252,72 +252,60 @@ export const GARANTIA = {
 } as const;
 
 export const PLANES = {
-    titular: "Precios mensuales, sin costo de activación",
-  razones: [
-    "Configuración adaptada a su negocio",
-    "Datos organizados en su panel",
-    "Sin costo de activación",
-  ],
+  rotulo: "Precios",
+  titular: "La infraestructura de inteligencia artificial para su negocio.",
+  entrada:
+    "Dimia es una plataforma donde se atiende, se agenda y se da seguimiento a cada cliente. La inteligencia artificial hace el trabajo repetitivo; nosotros la configuramos y la operamos.",
+  modulos: ["Mensajes", "Agenda", "Clientes", "Seguimiento", "Reportes", "Documentos", "Automatizaciones"],
   columnas: [
     {
-      nombre: "Básico",
-      precio: 2990,
-      minutos: 200,
-      incluye: "",
-      canales: "Llamadas, WhatsApp, Instagram y Messenger",
-      panel: "Panel esencial",
-      soporte: "WhatsApp",
-      paraQuien: "Para empezar a contestar todas sus llamadas",
-      premium: 499,
+      nombre: "Esencial",
+      precio: 1990,
+      descripcion: "Para empezar a atender a cada cliente con inteligencia artificial.",
+      incluye: [
+        { titulo: "Atención con inteligencia artificial", texto: "Responde WhatsApp, Instagram y Messenger a cualquier hora, resuelve dudas y agenda citas." },
+        { titulo: "Agenda en línea", texto: "Cada cita en un solo calendario, sin encimarse." },
+        { titulo: "Directorio de clientes", texto: "Cada cliente con su historial de mensajes y citas." },
+      ],
+      bloqueado: ["Seguimiento automático", "Reportes y documentos"],
+      uso: "Hasta 500 conversaciones al mes",
+      voz: { precio: 1290, minutos: "300" },
       elegido: false,
     },
     {
       nombre: "Negocio",
-      precio: 3690,
-      minutos: 500,
-      incluye: "",
-      canales: "Todos los canales disponibles",
-      panel: "Panel completo",
-      soporte: "WhatsApp",
-      paraQuien: "Para negocios que atienden por teléfono y otros canales",
-      premium: 1249,
+      precio: 3490,
+      descripcion: "La inteligencia artificial atiende, da seguimiento y le reporta.",
+      incluye: [
+        { titulo: "Atención con inteligencia artificial", texto: "WhatsApp, Instagram y Messenger, dudas y citas a cualquier hora." },
+        { titulo: "Agenda en línea y directorio de clientes", texto: "Citas y clientes con su historial completo." },
+        { titulo: "Seguimiento automático", texto: "Confirma citas, manda recordatorios y retoma prospectos y pagos pendientes." },
+        { titulo: "Reportes y documentos con inteligencia artificial", texto: "Lee sus facturas y le manda el resumen de la semana." },
+        { titulo: "Conexión con Gmail, Calendar y Sheets", texto: "Trabaja con las herramientas que ya usa." },
+      ],
+      bloqueado: [],
+      uso: "Hasta 1,500 conversaciones al mes",
+      voz: { precio: 1990, minutos: "800" },
       elegido: true,
     },
     {
       nombre: "Empresa",
-      precio: 4790,
-      minutos: 1000,
-      incluye: "Panel y analítica incluidos",
-      canales: "Todos los canales disponibles",
-      panel: "Panel completo",
-      soporte: "Prioritario",
-      paraQuien: "Para negocios con más llamadas, áreas o sucursales",
-      premium: 2499,
+      precio: 5990,
+      descripcion: "Inteligencia artificial para varias sedes, áreas o procesos.",
+      incluye: [
+        { titulo: "Atención con inteligencia artificial", texto: "WhatsApp, Instagram y Messenger, dudas y citas a cualquier hora." },
+        { titulo: "Agenda, clientes y seguimiento automático", texto: "Citas, historial, recordatorios, prospectos y pagos." },
+        { titulo: "Reportes y documentos con inteligencia artificial", texto: "Facturas leídas y resumen de cada semana." },
+        { titulo: "Automatizaciones en sus sistemas", texto: "Captura y consulta datos en sus programas y páginas web, como lo haría una persona." },
+        { titulo: "Varias sedes y usuarios", texto: "Cada área con su propia vista y atención prioritaria." },
+      ],
+      bloqueado: [],
+      uso: "Hasta 4,000 conversaciones al mes",
+      voz: { precio: 2990, minutos: "1,500" },
       elegido: false,
     },
   ],
-  premium: {
-    texto:
-      "Premium agrega una voz más natural y un modelo con mayor capacidad para conversaciones complejas.",
-  },
-  condiciones: [
-    "Personalización, plataforma y datos incluidos en todos los planes.",
-    "Sin costo de activación.",
-    "Bloque adicional de 100 minutos: $590 MXN.",
-    "Precios mensuales y antes de impuestos.",
-  ],
-  comparacion: [
-    { fila: "Precio mensual", valores: ["$2,990", "$3,690", "$4,790"] },
-    { fila: "Minutos incluidos", valores: ["200", "500", "1,000"] },
-    { fila: "Canales", valores: ["4 canales", "Todos", "Todos"] },
-    { fila: "Panel", valores: ["Esencial", "Completo", "Completo"] },
-    { fila: "Soporte", valores: ["WhatsApp", "WhatsApp", "Prioritario"] },
-    { fila: "Personalización", valores: ["Incluida", "Incluida", "Incluida"] },
-    { fila: "Plataforma", valores: ["Gratis", "Gratis", "Gratis"] },
-    { fila: "Datos", valores: ["Gratis", "Gratis", "Gratis"] },
-    { fila: "Bloque adicional (100 min)", valores: ["$590", "$590", "$590"] },
-    { fila: "Premium (adicional)", valores: ["+$499", "+$1,249", "+$2,499"] },
-  ],
+  condiciones: ["Sin costo de activación", "Configuración y operación incluidas", "Precios más IVA"],
 } as const;
 
 export type Caso = {
@@ -420,8 +408,8 @@ export const PREGUNTAS = [
     r: "No. Paga el plan mensual que elija. Los precios son antes de impuestos.",
   },
   {
-    p: "¿Qué pasa si se terminan los minutos del mes?",
-    r: "Puede agregar bloques de 100 minutos por $590 MXN cada uno.",
+    p: "¿Qué pasa si llego al límite de mi plan?",
+    r: "Puede cambiar al siguiente plan en cualquier momento. Las llamadas con voz se agregan aparte, con sus propios minutos.",
   },
 ] as const;
 
